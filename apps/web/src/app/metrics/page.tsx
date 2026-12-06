@@ -93,27 +93,23 @@ export default async function MetricsPage({ searchParams }: { searchParams: Prom
 
         {/* KPI strip */}
         <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="card p-5">
-            <div className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 h-8 w-[3px] shrink-0 rounded-full ${
-                  kpis.sessionsDisconnected > 0
-                    ? "bg-[var(--destructive)]"
-                    : kpis.sessionsConnected > 0
-                      ? "bg-[var(--foreground)]"
-                      : "bg-[var(--muted-foreground)] opacity-60"
-                }`}
-              />
-              <div className="min-w-0">
-                <p className="kicker">Sessions</p>
-                <p className="mt-2 text-3xl font-semibold tracking-tight font-mono">
-                  {kpis.sessionsConnected}
-                  <span className="text-lg font-normal text-[var(--muted-foreground)]">/{kpis.sessionsTotal}</span>
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[0.8rem] text-[var(--muted-foreground)]">
+          <div className="card relative overflow-hidden p-5">
+            <span
+              aria-hidden="true"
+              className={`absolute left-0 top-5 h-8 w-[3px] rounded-r-full ${
+                kpis.sessionsDisconnected > 0
+                  ? "bg-[var(--destructive)]"
+                  : kpis.sessionsConnected > 0
+                    ? "bg-[var(--foreground)]"
+                    : "bg-[var(--muted-foreground)] opacity-50"
+              }`}
+            />
+            <p className="kicker">Sessions</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight font-mono">
+              {kpis.sessionsConnected}
+              <span className="text-lg font-normal text-[var(--muted-foreground)]">/{kpis.sessionsTotal}</span>
+            </p>
+            <p className="mt-2 text-[0.8rem] text-[var(--muted-foreground)]">
               {kpis.sessionsDisconnected > 0
                 ? `${kpis.sessionsDisconnected} disconnected`
                 : kpis.sessionsNeedScan > 0
@@ -122,26 +118,22 @@ export default async function MetricsPage({ searchParams }: { searchParams: Prom
             </p>
           </div>
 
-          <div className="card p-5">
-            <div className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 h-8 w-[3px] shrink-0 rounded-full ${
-                  kpis.errorRate > 5
-                    ? "bg-[var(--destructive)]"
-                    : kpis.requestsTotal > 0
-                      ? "bg-[var(--foreground)]"
-                      : "bg-[var(--muted-foreground)] opacity-60"
-                }`}
-              />
-              <div className="min-w-0">
-                <p className="kicker">API requests ({range})</p>
-                <p className="mt-2 text-3xl font-semibold tracking-tight font-mono">
-                  {kpis.requestsTotal.toLocaleString()}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[0.8rem] text-[var(--muted-foreground)]">
+          <div className="card relative overflow-hidden p-5">
+            <span
+              aria-hidden="true"
+              className={`absolute left-0 top-5 h-8 w-[3px] rounded-r-full ${
+                kpis.errorRate > 5
+                  ? "bg-[var(--destructive)]"
+                  : kpis.requestsTotal > 0
+                    ? "bg-[var(--foreground)]"
+                    : "bg-[var(--muted-foreground)] opacity-50"
+              }`}
+            />
+            <p className="kicker">API requests ({range})</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight font-mono">
+              {kpis.requestsTotal.toLocaleString()}
+            </p>
+            <p className="mt-2 text-[0.8rem] text-[var(--muted-foreground)]">
               <span className={kpis.errorRate > 5 ? "text-[var(--destructive)] font-medium" : ""}>
                 {kpis.errorRate}% errors
               </span>
@@ -149,26 +141,22 @@ export default async function MetricsPage({ searchParams }: { searchParams: Prom
             </p>
           </div>
 
-          <div className="card p-5">
-            <div className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 h-8 w-[3px] shrink-0 rounded-full ${
-                  kpis.messagesFailed > 0
-                    ? "bg-[var(--destructive)]"
-                    : kpis.messagesTotal > 0
-                      ? "bg-[var(--foreground)]"
-                      : "bg-[var(--muted-foreground)] opacity-60"
-                }`}
-              />
-              <div className="min-w-0">
-                <p className="kicker">Messages ({range})</p>
-                <p className="mt-2 text-3xl font-semibold tracking-tight font-mono">
-                  {kpis.messagesTotal.toLocaleString()}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[0.8rem] text-[var(--muted-foreground)]">
+          <div className="card relative overflow-hidden p-5">
+            <span
+              aria-hidden="true"
+              className={`absolute left-0 top-5 h-8 w-[3px] rounded-r-full ${
+                kpis.messagesFailed > 0
+                  ? "bg-[var(--destructive)]"
+                  : kpis.messagesTotal > 0
+                    ? "bg-[var(--foreground)]"
+                    : "bg-[var(--muted-foreground)] opacity-50"
+              }`}
+            />
+            <p className="kicker">Messages ({range})</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight font-mono">
+              {kpis.messagesTotal.toLocaleString()}
+            </p>
+            <p className="mt-2 text-[0.8rem] text-[var(--muted-foreground)]">
               {kpis.messagesOutbound} out · {kpis.messagesInbound} in
               {kpis.messagesFailed > 0 && (
                 <span className="text-[var(--destructive)] font-medium"> · {kpis.messagesFailed} failed</span>
@@ -176,26 +164,22 @@ export default async function MetricsPage({ searchParams }: { searchParams: Prom
             </p>
           </div>
 
-          <div className="card p-5">
-            <div className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 h-8 w-[3px] shrink-0 rounded-full ${
-                  kpis.webhooksFailed > 0
-                    ? "bg-[var(--destructive)]"
-                    : kpis.webhooksTotal > 0
-                      ? "bg-[var(--foreground)]"
-                      : "bg-[var(--muted-foreground)] opacity-60"
-                }`}
-              />
-              <div className="min-w-0">
-                <p className="kicker">Webhooks ({range})</p>
-                <p className="mt-2 text-3xl font-semibold tracking-tight font-mono">
-                  {kpis.webhooksTotal > 0 ? `${kpis.webhookSuccessRate}%` : "—"}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[0.8rem] text-[var(--muted-foreground)]">
+          <div className="card relative overflow-hidden p-5">
+            <span
+              aria-hidden="true"
+              className={`absolute left-0 top-5 h-8 w-[3px] rounded-r-full ${
+                kpis.webhooksFailed > 0
+                  ? "bg-[var(--destructive)]"
+                  : kpis.webhooksTotal > 0
+                    ? "bg-[var(--foreground)]"
+                    : "bg-[var(--muted-foreground)] opacity-50"
+              }`}
+            />
+            <p className="kicker">Webhooks ({range})</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight font-mono">
+              {kpis.webhooksTotal > 0 ? `${kpis.webhookSuccessRate}%` : "—"}
+            </p>
+            <p className="mt-2 text-[0.8rem] text-[var(--muted-foreground)]">
               {kpis.webhooksTotal > 0
                 ? `${kpis.webhooksDelivered}/${kpis.webhooksTotal} delivered · avg ${kpis.webhookAvgMs}ms`
                 : "No webhook dispatches yet"}
